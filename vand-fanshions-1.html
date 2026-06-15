@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VAND FANSHIONS – Shirts & T-Shirts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #0e0e0e;
+    --chalk:  #f5f2ee;
+    --rust:   #c44b2b;
+    --sand:   #d9c9b0;
+    --mist:   #7a7670;
+    --white:  #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245,242,238,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--sand);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 4px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rust); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mist); text-decoration: none; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    padding: 10px 24px; font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--rust); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 80px 80px;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: 'VF';
+    position: absolute; bottom: -40px; right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 320px; color: rgba(255,255,255,.04);
+    line-height: 1; pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--rust); font-weight: 700; margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 8vw, 120px);
+    line-height: .92; color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; color: var(--sand);
+    font-size: .75em;
+  }
+  .hero-sub {
+    font-size: 15px; line-height: 1.7;
+    color: var(--sand); max-width: 380px; margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rust); color: var(--white);
+    padding: 14px 36px; font-size: 13px; letter-spacing: 2px;
+    text-transform: uppercase; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    transition: background .2s;
+  }
+  .btn-primary:hover { background: #a33a20; }
+  .btn-outline {
+    background: transparent; color: var(--sand);
+    padding: 14px 36px; font-size: 13px; letter-spacing: 2px;
+    text-transform: uppercase; border: 1px solid rgba(217,201,176,.4); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color: var(--sand); color: var(--white); }
+
+  .hero-right {
+    background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-visual {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px;
+  }
+  /* Illustrated shirt graphic */
+  .shirt-graphic {
+    width: 280px; height: 300px;
+    position: relative;
+  }
+  .shirt-svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 20px 60px rgba(14,14,14,.25));
+  }
+  .hero-badge {
+    position: absolute; bottom: 40px; right: 40px;
+    width: 100px; height: 100px;
+    background: var(--rust); border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    animation: spin 20s linear infinite;
+  }
+  .hero-badge span {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white); line-height: 1.4; font-weight: 700;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--rust); overflow: hidden;
+    padding: 14px 0; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 4px; color: var(--white);
+    padding: 0 48px;
+  }
+  .marquee-track span.dot { color: rgba(255,255,255,.4); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .about-img {
+    background: var(--ink);
+    min-height: 520px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .fabric-pattern {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px,
+      transparent 1px, transparent 20px
+    );
+  }
+  .about-icon {
+    position: relative; z-index: 1;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px; line-height: 1; color: rgba(217,201,176,.12);
+    user-select: none;
+  }
+  .about-text {
+    padding: 80px 72px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--chalk);
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--rust); font-weight: 700; margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 4vw, 64px);
+    line-height: 1; margin-bottom: 24px;
+  }
+  .section-body {
+    font-size: 16px; line-height: 1.8; color: var(--mist);
+    margin-bottom: 32px; font-weight: 300;
+  }
+  .stats {
+    display: flex; gap: 40px; margin-top: 16px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: var(--ink); line-height: 1;
+  }
+  .stat-num span { color: var(--rust); }
+  .stat-label {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mist); font-weight: 500; margin-top: 4px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products { padding: 100px 80px; }
+  .products-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 56px;
+  }
+  .filter-row { display: flex; gap: 12px; }
+  .filter-btn {
+    background: transparent; border: 1px solid var(--sand);
+    color: var(--mist); padding: 8px 20px; font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--ink); color: var(--white); border-color: var(--ink);
+  }
+
+  .product-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .product-card {
+    background: var(--white); overflow: hidden;
+    transition: transform .3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-card:hover .card-overlay { opacity: 1; }
+  .card-img {
+    height: 340px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: rgba(14,14,14,.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .3s;
+  }
+  .card-overlay button {
+    background: var(--white); color: var(--ink);
+    border: none; padding: 12px 28px; font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; font-weight: 700; font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .card-overlay button:hover { background: var(--rust); color: var(--white); }
+  .card-info { padding: 20px 24px 24px; }
+  .card-tag {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--rust); font-weight: 700; margin-bottom: 6px;
+  }
+  .card-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .card-desc { font-size: 13px; color: var(--mist); margin-bottom: 14px; }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; color: var(--ink);
+  }
+  .card-price s { color: var(--sand); font-size: 18px; margin-right: 6px; }
+  .card-colors { display: flex; gap: 6px; }
+  .color-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.1);
+  }
+
+  /* card backgrounds */
+  .bg-navy  { background: #1c2d4a; }
+  .bg-chalk { background: #e8e0d5; }
+  .bg-rust  { background: #c44b2b; }
+  .bg-olive { background: #4a5338; }
+  .bg-stone { background: #8a7d6b; }
+  .bg-black { background: #1a1a1a; }
+
+  .shirt-icon {
+    font-size: 100px; user-select: none;
+    opacity: .85;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    background: var(--ink); padding: 100px 80px;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 48px;
+  }
+  .feature-item { padding: 40px; border-top: 2px solid rgba(255,255,255,.08); }
+  .feature-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px; color: var(--rust); line-height: 1; margin-bottom: 20px;
+  }
+  .feature-title {
+    font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px;
+  }
+  .feature-body { font-size: 14px; line-height: 1.8; color: var(--mist); font-weight: 300; }
+
+  /* ── COLLECTIONS ── */
+  .collections { padding: 100px 80px; }
+  .col-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 16px; }
+  .col-cell {
+    position: relative; overflow: hidden; cursor: pointer;
+    display: flex; align-items: flex-end; padding: 28px;
+  }
+  .col-cell::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(14,14,14,.8) 0%, transparent 60%);
+    z-index: 1; transition: opacity .3s;
+  }
+  .col-cell:hover::before { opacity: .6; }
+  .col-cell:hover .col-inner { transform: translateY(-6px); }
+  .col-bg { position: absolute; inset: 0; z-index: 0; }
+  .col-inner { position: relative; z-index: 2; transition: transform .3s; }
+  .col-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sand); font-weight: 700; margin-bottom: 6px;
+  }
+  .col-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; color: var(--white); line-height: 1;
+  }
+  .col-span { grid-row: 1 / 3; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--rust); padding: 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 48px;
+  }
+  .nl-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; color: var(--white); line-height: 1;
+  }
+  .nl-sub { font-size: 15px; color: rgba(255,255,255,.7); margin-top: 10px; font-weight: 300; }
+  .nl-form { display: flex; gap: 0; flex: 0 0 420px; }
+  .nl-input {
+    flex: 1; padding: 16px 20px; border: none;
+    font-size: 14px; font-family: 'DM Sans', sans-serif;
+    background: rgba(255,255,255,.15); color: var(--white);
+    outline: none;
+  }
+  .nl-input::placeholder { color: rgba(255,255,255,.5); }
+  .nl-btn {
+    background: var(--ink); color: var(--white);
+    border: none; padding: 16px 28px; font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    font-weight: 700; font-family: 'DM Sans', sans-serif;
+    white-space: nowrap; transition: background .2s;
+  }
+  .nl-btn:hover { background: #333; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 64px 80px 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 56px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 4px; color: var(--white);
+    margin-bottom: 16px; display: block;
+  }
+  .footer-logo span { color: var(--rust); }
+  .footer-desc { font-size: 14px; line-height: 1.8; color: var(--mist); font-weight: 300; max-width: 260px; }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--rust); font-weight: 700; margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    font-size: 14px; color: var(--mist); text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 13px; color: var(--mist); }
+  .footer-socials { display: flex; gap: 16px; }
+  .social-btn {
+    width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--mist); font-size: 13px; text-decoration: none;
+    transition: all .2s;
+  }
+  .social-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 360px; }
+    .hero-left { padding: 60px 32px; }
+    .about { grid-template-columns: 1fr; }
+    .about-img { min-height: 300px; }
+    .about-text { padding: 56px 32px; }
+    .products { padding: 60px 24px; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr; padding: 60px 32px; }
+    .collections { padding: 60px 24px; }
+    .col-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .col-span { grid-row: auto; }
+    .newsletter { flex-direction: column; padding: 60px 32px; }
+    .nl-form { flex: none; width: 100%; }
+    footer { padding: 48px 24px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+  }
+  @media(max-width: 540px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .col-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VAND <span>FANSHIONS</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New Collection — 2026</p>
+    <h1 class="hero-title">WEAR<br>YOUR<br><em>Story</em></h1>
+    <p class="hero-sub">Pure-focus fashion for people who know what they want. Every tee, every shirt — crafted with intention, cut with precision.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop the Drop</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="shirt-graphic">
+        <svg class="shirt-svg" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shirt body -->
+          <path d="M60 40 L0 80 L30 110 L50 95 L50 240 L190 240 L190 95 L210 110 L240 80 L180 40 L155 20 C150 50 90 50 85 20 Z" fill="#1c2d4a"/>
+          <!-- Collar shadow -->
+          <path d="M85 20 C90 50 150 50 155 20" stroke="#0e1d32" stroke-width="3" fill="none"/>
+          <!-- Collar detail -->
+          <path d="M90 22 C95 46 145 46 150 22" stroke="rgba(255,255,255,.15)" stroke-width="1.5" fill="none"/>
+          <!-- Sleeve seam left -->
+          <line x1="50" y1="95" x2="50" y2="150" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <!-- Sleeve seam right -->
+          <line x1="190" y1="95" x2="190" y2="150" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <!-- VF monogram -->
+          <text x="120" y="165" text-anchor="middle" font-family="sans-serif" font-size="42" font-weight="900" fill="rgba(196,75,43,.7)" letter-spacing="4">VF</text>
+          <!-- Bottom stitch -->
+          <line x1="60" y1="238" x2="180" y2="238" stroke="rgba(255,255,255,.12)" stroke-width="1" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span>EST<br>2024<br>✦<br>PURE<br>STYLE</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>T-SHIRTS</span><span class="dot">✦</span>
+    <span>FORMAL SHIRTS</span><span class="dot">✦</span>
+    <span>VAND FANSHIONS</span><span class="dot">✦</span>
+    <span>CASUAL SHIRTS</span><span class="dot">✦</span>
+    <span>PREMIUM TEES</span><span class="dot">✦</span>
+    <span>YOUR STYLE</span><span class="dot">✦</span>
+    <span>T-SHIRTS</span><span class="dot">✦</span>
+    <span>FORMAL SHIRTS</span><span class="dot">✦</span>
+    <span>VAND FANSHIONS</span><span class="dot">✦</span>
+    <span>CASUAL SHIRTS</span><span class="dot">✦</span>
+    <span>PREMIUM TEES</span><span class="dot">✦</span>
+    <span>YOUR STYLE</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Our Products</p>
+      <h2 class="section-title">SHIRTS &<br>T-SHIRTS</h2>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+      <button class="filter-btn" onclick="setFilter(this,'tshirt')">T-Shirts</button>
+      <button class="filter-btn" onclick="setFilter(this,'shirt')">Shirts</button>
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <div class="product-card" data-cat="tshirt">
+      <div class="card-img bg-navy">
+        <div class="shirt-icon">👕</div>
+        <div class="card-overlay"><button>Add to Bag</button></div>
+      </div>
+      <div class="card-info">
+        <p class="card-tag">T-Shirt</p>
+        <h3 class="card-name">Navy Classic Tee</h3>
+        <p class="card-desc">100% combed cotton, relaxed fit</p>
+        <div class="card-footer">
+          <div class="card-price"><s>₹899</s> ₹649</div>
+          <div class="card-colors">
+            <div class="color-dot" style="background:#1c2d4a"></div>
+            <div class="color-dot" style="background:#fff;border:1px solid #ccc"></div>
+            <div class="color-dot" style="background:#c44b2b"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="shirt">
+      <div class="card-img bg-chalk">
+        <div class="shirt-icon">👔</div>
+        <div class="card-overlay"><button>Add to Bag</button></div>
+      </div>
+      <div class="card-info">
+        <p class="card-tag">Shirt</p>
+        <h3 class="card-name">Oxford Casual Shirt</h3>
+        <p class="card-desc">Easy-iron Oxford weave, slim fit</p>
+        <div class="card-footer">
+          <div class="card-price">₹1,199</div>
+          <div class="card-colors">
+            <div class="color-dot" style="background:#e8e0d5"></div>
+            <div class="color-dot" style="background:#1c2d4a"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tshirt">
+      <div class="card-img bg-rust">
+        <div class="shirt-icon">👕</div>
+        <div class="card-overlay"><button>Add to Bag</button></div>
+      </div>
+      <div class="card-info">
+        <p class="card-tag">T-Shirt</p>
+        <h3 class="card-name">Rust Oversized Drop</h3>
+        <p class="card-desc">Boxy oversized cut, brushed jersey</p>
+        <div class="card-footer">
+          <div class="card-price">₹799</div>
+          <div class="card-colors">
+            <div class="color-dot" style="background:#c44b2b"></div>
+            <div class="color-dot" style="background:#1a1a1a"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="shirt">
+      <div class="card-img bg-olive">
+        <div class="shirt-icon">👔</div>
+        <div class="card-overlay"><button>Add to Bag</button></div>
+      </div>
+      <div class="card-info">
+        <p class="card-tag">Shirt</p>
+        <h3 class="card-name">Olive Linen Shirt</h3>
+        <p class="card-desc">Pure linen, mandarin collar</p>
+        <div class="card-footer">
+          <div class="card-price">₹1,499</div>
+          <div class="card-colors">
+            <div class="color-dot" style="background:#4a5338"></div>
+            <div class="color-dot" style="background:#d9c9b0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="tshirt">
+      <div class="card-img bg-stone">
+        <div class="shirt-icon">👕</div>
+        <div class="card-overlay"><button>Add to Bag</button></div>
+      </div>
+      <div class="card-info">
+        <p class="card-tag">T-Shirt</p>
+        <h3 class="card-name">Stone Pocket Tee</h3>
+        <p class="card-desc">Washed finish, chest pocket detail</p>
+        <div class="card-footer">
+          <div class="card-price"><s>₹699</s> ₹499</div>
+          <div class="card-colors">
+            <div class="color-dot" style="background:#8a7d6b"></div>
+            <div class="color-dot" style="background:#1c2d4a"></div>
+            <div class="color-dot" style="background:#fff;border:1px solid #ccc"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="shirt">
+      <div class="card-img bg-black">
+        <div class="shirt-icon">👔</div>
+        <div class="card-overlay"><button>Add to Bag</button></div>
+      </div>
+      <div class="card-info">
+        <p class="card-tag">Shirt</p>
+        <h3 class="card-name">Midnight Formal Shirt</h3>
+        <p class="card-desc">Premium poplin, spread collar</p>
+        <div class="card-footer">
+          <div class="card-price">₹1,299</div>
+          <div class="card-colors">
+            <div class="color-dot" style="background:#1a1a1a"></div>
+            <div class="color-dot" style="background:#fff;border:1px solid #ccc"></div>
+            <div class="color-dot" style="background:#1c2d4a"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-item">
+    <div class="feature-num">01</div>
+    <h3 class="feature-title">T-Shirts Only</h3>
+    <p class="feature-body">We don't try to do everything. Our entire focus is T-shirts — casual, graphic, oversized, classic — perfected over every cut and stitch.</p>
+  </div>
+  <div class="feature-item">
+    <div class="feature-num">02</div>
+    <h3 class="feature-title">Shirts Only</h3>
+    <p class="feature-body">From casual Oxford to crisp formal poplin. Every shirt we make is built with one goal: to make you look effortlessly sharp.</p>
+  </div>
+  <div class="feature-item">
+    <div class="feature-num">03</div>
+    <h3 class="feature-title">Nothing Else</h3>
+    <p class="feature-body">No jeans, no shoes, no bags. Just shirts and tees — because mastery demands focus. That's the VAND FANSHIONS promise.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">
+    <div class="fabric-pattern"></div>
+    <div class="about-icon">VF</div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">STARTED WITH<br>AN IDEA</h2>
+    <p class="section-body">VAND FANSHIONS was born from a simple idea: the best fashion brands do one thing brilliantly. We chose shirts and T-shirts — and we never looked back. Every piece is designed to be the best version of what it is.</p>
+    <p class="section-body">No noise. No distractions. Just incredible fits, premium fabrics, and a style that's entirely yours.</p>
+    <div class="stats">
+      <div>
+        <div class="stat-num">2<span>K+</span></div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div>
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Styles</div>
+      </div>
+      <div>
+        <div class="stat-num">2<span></span></div>
+        <div class="stat-label">Categories Only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <p class="section-label">Shop by Mood</p>
+  <h2 class="section-title" style="margin-bottom:40px">COLLECTIONS</h2>
+  <div class="col-grid">
+    <div class="col-cell col-span" style="">
+      <div class="col-bg" style="background: linear-gradient(135deg, #1c2d4a 0%, #0e1d32 100%);"></div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:120px;opacity:.2;z-index:0;">👕</div>
+      <div class="col-inner">
+        <p class="col-label">Bestsellers</p>
+        <h3 class="col-title">THE CLASSICS<br>COLLECTION</h3>
+      </div>
+    </div>
+    <div class="col-cell">
+      <div class="col-bg" style="background: linear-gradient(135deg, #c44b2b 0%, #8a2f18 100%);"></div>
+      <div class="col-inner">
+        <p class="col-label">New Drop</p>
+        <h3 class="col-title">SUMMER<br>TEES</h3>
+      </div>
+    </div>
+    <div class="col-cell">
+      <div class="col-bg" style="background: linear-gradient(135deg, #4a5338 0%, #2d3322 100%);"></div>
+      <div class="col-inner">
+        <p class="col-label">Work Ready</p>
+        <h3 class="col-title">FORMAL<br>SHIRTS</h3>
+      </div>
+    </div>
+    <div class="col-cell">
+      <div class="col-bg" style="background: linear-gradient(135deg, #7a7670 0%, #4a4540 100%);"></div>
+      <div class="col-inner">
+        <p class="col-label">Weekend</p>
+        <h3 class="col-title">CASUAL<br>SHIRTS</h3>
+      </div>
+    </div>
+    <div class="col-cell">
+      <div class="col-bg" style="background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);"></div>
+      <div class="col-inner">
+        <p class="col-label">Limited</p>
+        <h3 class="col-title">BLACK<br>EDITION</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div>
+    <h2 class="nl-title">STAY IN<br>THE LOOP</h2>
+    <p class="nl-sub">New drops, exclusive deals — straight to your inbox.</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Your email address" />
+    <button class="nl-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- PAYMENT SECTION -->
+<section class="payment-section">
+  <div class="payment-inner">
+    <div class="payment-left">
+      <p class="section-label" style="color:var(--rust)">Secure Checkout</p>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,56px);line-height:1;margin-bottom:16px;color:var(--ink)">EASY &<br>SAFE PAYMENTS</h2>
+      <p style="font-size:15px;color:var(--mist);line-height:1.7;font-weight:300;max-width:340px">Pay your way — UPI, cards, wallets. Every transaction is 100% encrypted and secure.</p>
+    </div>
+    <div class="payment-right">
+
+      <!-- Google Pay -->
+      <div class="pay-card" onclick="openPayModal('gpay')">
+        <div class="pay-logo gpay-logo">
+          <svg width="56" height="24" viewBox="0 0 56 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="19" font-family="sans-serif" font-weight="700" font-size="18">
+              <tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC05">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan>
+            </text>
+          </svg>
+          <span style="font-weight:800;font-size:17px;color:#1a73e8;letter-spacing:-0.5px">Pay</span>
+        </div>
+        <p class="pay-desc">Pay instantly with your Google account. UPI, cards, bank — all in one tap.</p>
+        <div class="pay-tags">
+          <span class="pay-tag">UPI</span>
+          <span class="pay-tag">Cards</span>
+          <span class="pay-tag">Bank</span>
+        </div>
+        <button class="pay-btn gpay-btn">Pay with Google Pay</button>
+      </div>
+
+      <!-- PhonePe -->
+      <div class="pay-card" onclick="openPayModal('phonepe')">
+        <div class="pay-logo phonepe-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="#5f259f"/>
+            <path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6zm3.5 13.5h-2v-4.5h-3v4.5h-2v-10h2v4h3v-4h2v10z" fill="white"/>
+          </svg>
+          <span style="font-weight:800;font-size:17px;color:#5f259f;letter-spacing:-0.5px">PhonePe</span>
+        </div>
+        <p class="pay-desc">India's #1 UPI app. Pay with your PhonePe wallet or any linked bank account.</p>
+        <div class="pay-tags">
+          <span class="pay-tag">UPI</span>
+          <span class="pay-tag">Wallet</span>
+          <span class="pay-tag">Bank Transfer</span>
+        </div>
+        <button class="pay-btn phonepe-btn">Pay with PhonePe</button>
+      </div>
+
+      <!-- Other options -->
+      <div class="pay-more">
+        <p class="pay-more-label">Also accepted</p>
+        <div class="pay-more-icons">
+          <div class="pay-chip">💳 Debit Card</div>
+          <div class="pay-chip">💳 Credit Card</div>
+          <div class="pay-chip">🏦 Net Banking</div>
+          <div class="pay-chip">💰 Cash on Delivery</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAY MODAL -->
+<div class="pay-modal" id="payModal" onclick="closePayModal(event)">
+  <div class="pay-modal-box" id="payModalBox">
+    <button class="modal-close" onclick="closePayModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<style>
+.payment-section {
+  background: var(--white);
+  padding: 100px 80px;
+  border-top: 1px solid var(--sand);
+}
+.payment-inner {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start;
+}
+.payment-right {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.pay-card {
+  background: var(--chalk);
+  border: 1.5px solid var(--sand);
+  padding: 28px; border-radius: 4px;
+  cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.pay-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0,0,0,.10);
+}
+.pay-logo {
+  display: flex; align-items: center; gap: 8px;
+}
+.pay-desc {
+  font-size: 13px; color: var(--mist); line-height: 1.6; font-weight: 300;
+}
+.pay-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.pay-tag {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  background: var(--sand); color: var(--ink); padding: 3px 10px;
+  border-radius: 20px; font-weight: 600;
+}
+.pay-btn {
+  margin-top: 4px; padding: 12px 0; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  font-family: 'DM Sans', sans-serif; border-radius: 3px;
+  transition: opacity .2s;
+}
+.pay-btn:hover { opacity: .85; }
+.gpay-btn { background: #1a73e8; color: white; }
+.phonepe-btn { background: #5f259f; color: white; }
+
+.pay-more {
+  grid-column: 1 / -1;
+  background: var(--ink); padding: 24px 28px; border-radius: 4px;
+}
+.pay-more-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--mist); margin-bottom: 14px; font-weight: 600;
+}
+.pay-more-icons { display: flex; gap: 10px; flex-wrap: wrap; }
+.pay-chip {
+  background: rgba(255,255,255,.07); color: var(--sand);
+  padding: 8px 16px; font-size: 13px; border-radius: 3px;
+  border: 1px solid rgba(255,255,255,.1); font-weight: 400;
+}
+
+/* Modal */
+.pay-modal {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(0,0,0,.6); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center;
+}
+.pay-modal.open { display: flex; }
+.pay-modal-box {
+  background: var(--white); padding: 48px;
+  max-width: 440px; width: 90%; position: relative;
+  border-radius: 4px; animation: popIn .25s ease;
+}
+@keyframes popIn { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-close {
+  position: absolute; top: 16px; right: 20px;
+  background: none; border: none; font-size: 18px;
+  cursor: pointer; color: var(--mist); transition: color .2s;
+}
+.modal-close:hover { color: var(--ink); }
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; margin-bottom: 8px;
+}
+.modal-sub { font-size: 14px; color: var(--mist); margin-bottom: 28px; }
+.modal-upi-box {
+  border: 2px dashed var(--sand); padding: 20px; text-align: center;
+  margin-bottom: 20px; border-radius: 4px;
+}
+.modal-upi-id {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; color: var(--ink); letter-spacing: 2px;
+}
+.modal-upi-hint { font-size: 12px; color: var(--mist); margin-top: 4px; }
+.modal-steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.modal-step {
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-text { font-size: 14px; color: var(--mist); line-height: 1.5; }
+.modal-confirm {
+  width: 100%; padding: 14px; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  font-family: 'DM Sans', sans-serif; color: white;
+  transition: opacity .2s; border-radius: 3px;
+}
+.modal-confirm:hover { opacity: .88; }
+
+@media(max-width:900px){
+  .payment-section { padding: 60px 24px; }
+  .payment-inner { grid-template-columns: 1fr; gap: 40px; }
+  .payment-right { grid-template-columns: 1fr; }
+  .pay-more { grid-column: 1; }
+}
+</style>
+
+<script>
+const payData = {
+  gpay: {
+    title: 'Google Pay',
+    color: '#1a73e8',
+    upi: 'vandfanshions@okicici',
+    steps: [
+      { text: 'Open Google Pay on your phone', color: '#4285F4' },
+      { text: 'Tap "New Payment" → UPI ID', color: '#EA4335' },
+      { text: 'Enter the UPI ID above & confirm amount', color: '#FBBC05' },
+      { text: 'Complete with your UPI PIN', color: '#34A853' },
+    ]
+  },
+  phonepe: {
+    title: 'PhonePe',
+    color: '#5f259f',
+    upi: 'vandfanshions@ybl',
+    steps: [
+      { text: 'Open PhonePe on your phone', color: '#5f259f' },
+      { text: 'Tap "Send Money" → To Contact / UPI ID', color: '#5f259f' },
+      { text: 'Enter the UPI ID above & enter amount', color: '#5f259f' },
+      { text: 'Confirm with your PhonePe PIN', color: '#5f259f' },
+    ]
+  }
+};
+
+function openPayModal(type) {
+  const d = payData[type];
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">${d.title}</div>
+    <p class="modal-sub">Complete your payment using UPI</p>
+    <div class="modal-upi-box">
+      <div class="modal-upi-id">${d.upi}</div>
+      <div class="modal-upi-hint">UPI ID — copy and pay</div>
+    </div>
+    <div class="modal-steps">
+      ${d.steps.map((s,i) => `
+        <div class="modal-step">
+          <div class="step-num" style="background:${s.color};color:white">${i+1}</div>
+          <div class="step-text">${s.text}</div>
+        </div>`).join('')}
+    </div>
+    <button class="modal-confirm" style="background:${d.color}" onclick="alert('Thank you! We will confirm your order once payment is received. 🎉')">
+      I've Completed the Payment
+    </button>
+  `;
+  document.getElementById('payModal').classList.add('open');
+}
+
+function closePayModal(e) {
+  if (!e || e.target === document.getElementById('payModal'))
+    document.getElementById('payModal').classList.remove('open');
+}
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">VAND <span>FANSHIONS</span></span>
+      <p class="footer-desc">India's only dedicated shirts & T-shirts brand. Built for people who know exactly what they want.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">T-Shirts</a></li>
+        <li><a href="#">Casual Shirts</a></li>
+        <li><a href="#">Formal Shirts</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 VAND FANSHIONS. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-btn" title="Instagram">IG</a>
+      <a href="#" class="social-btn" title="Facebook">FB</a>
+      <a href="#" class="social-btn" title="Twitter">TW</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setFilter(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .feature-item, .col-cell').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
